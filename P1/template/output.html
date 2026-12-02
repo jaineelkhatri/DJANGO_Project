@@ -3,17 +3,40 @@
 {% block title %}Output Page{% endblock %}
 
 {% block content %}
-     <div>
+     <div class="card">
+        <span class="badge badge-success">Completed</span>
         <h2>Registration Successful</h2>
-        <div>
+        <p class="subtitle">Your student registration has been recorded with the details below.</p>
+        <div class="details-box">
             <h3>Student Details</h3>
-            <p>Name: {{i.name}} </p>
-            <p>Roll Number: {{i.roll_number}}  </p>
-            <p>Email: {{i.email}} </p>
-            <p>Phone: {{i.phone}}  </p>
-            <p>Department: {{i.department_display}} </p>
-            <p>Semester: {{i.semester_display}} </p>
-
+            <div class="detail-row">
+                <span class="detail-label">Name</span>
+                <span class="detail-value">{{ i.name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Roll Number</span>
+                <span class="detail-value">{{ i.roll_number }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Email</span>
+                <span class="detail-value">{{ i.email }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Phone</span>
+                <span class="detail-value">{{ i.phone }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Department</span>
+                <span class="detail-value">{{ i.department_display }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Semester</span>
+                <span class="detail-value">{{ i.semester_display }}</span>
+            </div>
+        </div>
+        <div class="actions-row">
+            <a class="btn btn-primary" href="{% url 'register' %}">Register Another</a>
+            <a class="btn btn-secondary" href="{% url 'index' %}">Back to Home</a>
         </div>
      </div>
    

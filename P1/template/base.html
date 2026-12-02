@@ -1,16 +1,33 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Home page{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    {% block content %}
-        <div>
-            <h1>Welcome to registration portal</h1>
-            <a href="{% url 'register' %}">Register here</a>
+    <header class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="{% url 'index' %}">Student Portal</a>
+            <nav class="nav-links">
+                <a class="nav-link" href="{% url 'index' %}">Home</a>
+                <a class="nav-link" href="{% url 'register' %}">Register</a>
+                <a class="nav-link" href="{% url 'student_list' %}">Students</a>
+            </nav>
         </div>
-    {% endblock %}
+    </header>
+    <main class="page-wrapper">
+        {% block content %}
+            <div class="card hero-card">
+                <span class="badge">Student Portal</span>
+                <h1>Welcome to the Registration Portal</h1>
+                <p class="subtitle">Complete your student registration quickly and review your submitted details.</p>
+                <a class="btn btn-primary" href="{% url 'register' %}">Register here</a>
+            </div>
+        {% endblock %}
+    </main>
 </body>
+
 </html>

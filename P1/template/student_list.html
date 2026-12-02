@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Registered Students{% endblock %}
+{% block content %}
+
+<div class="card card-wide">
+    <div class="header-row">
+        <div>
+            <span class="badge">Student Directory</span>
+            <h1>Registered Student List</h1>
+        </div>
+        <a class="btn btn-primary" href="{% url 'student_create' %}">+ Add Student</a>
+    </div>
+
+    {% if error %}
+        <p class="error-text">{{ error }}</p>
+    {% endif %}
+
+    {% if students %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.department_display|default:student.department }}</td>
+                        <td>{{ student.semester_display|default:student.semester }}</td>
+                        <td class="table-actions">
+                            <a class="btn btn-secondary btn-sm" href="{% url 'student_update' student.id %}">Edit</a>
+                            <form method="post" action="{% url 'student_delete' student.id %}" onsubmit="return confirm('Are you sure you want to delete this student?');">
+                                {% csrf_token %}
+                                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p class="subtitle">No students registered yet.</p>
+            <a class="btn btn-primary" href="{% url 'student_create' %}">Add First Student</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -2,19 +2,22 @@
 {% block title %}Register Page{% endblock %}
 {% block content %}
 
-<div>
+<div class="card">
+    <span class="badge">New Student</span>
     <h1>Registration Form</h1>
+    <p class="subtitle">Please fill out all required fields accurately.</p>
 
     <form method="post">
         {% csrf_token %}
+        {% for error in form.non_field_errors %}<p class="error-text">{{ error }}</p>{% endfor %}
         {% for i in form %}
-            <div>
-                <label>{{ i.label }}</label>
+            <div class="form-group">
+                <label for="{{ i.id_for_label }}">{{ i.label }}</label>
                 {{ i }}
-                {% for error in i.errors %}<p>{{ error }}</p>{% endfor %}
+                {% for error in i.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
             </div>
         {% endfor %}
-        <button type="submit">Submit registration</button>
+        <button class="btn btn-primary btn-block" type="submit">Submit Registration</button>
     </form>
 </div>
     

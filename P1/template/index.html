@@ -2,9 +2,11 @@
 {% block title %}Home Page{% endblock %}
 {% block content %}
 
-<div>
+<div class="card hero-card">
+    <span class="badge">Academic Registration</span>
     <h1>Welcome to the Registration Portal</h1>
-    <a href="{% url 'register' %}">Register Here</a>
+    <p class="subtitle">Submit your student details, department, and current semester in just a few steps.</p>
+    <a class="btn btn-primary" href="{% url 'register' %}">Register Here</a>
 </div>
     
 {% endblock %}
